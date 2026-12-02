@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Subject Revision Quest - Make learning an adventure."
+    />
+    <title>Subject Revision Quest | Challenges</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Revision Quest" />
+          <h1>Revision <span>Quest</span></h1>
+        </div>
+
+        <nav class="sidebar-navigation" aria-label="Main navigation">
+          <a href="index.html" class="nav-link"> Dashboard </a>
+
+          <a href="topics.html" class="nav-link"> Topic Map </a>
+
+          <a href="challenges.html" class="nav-link active"> Challenges </a>
+
+          <a href="rewards.html" class="nav-link"> Rewards </a>
+
+          <a href="performance.html" class="nav-link"> Performance </a>
+
+          <p class="nav-heading">PREFERENCES</p>
+
+          <a href="settings.html" class="nav-link"> Settings </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Keep learning. Keep growing.</p>
+          <span>© 2026 Revision Quest</span>
+        </div>
+      </aside>
+      <!-- MAIN CONTENT -->
+
+      <main class="main-content">
+        <section class="page-section" id="challenges">
+          <!-- PAGE HEADER -->
+          <div class="page-header">
+            <div>
+              <h2>Practice Challenges</h2>
+              <p>Ready to put your knowledge to the test?</p>
+            </div>
+          </div>
+
+          <!-- DAILY CHALLENGE -->
+          <div class="daily-challenge">
+            <div class="daily-challenge-header">
+              <span class="challenge-badge">DAILY CHALLENGE</span>
+              <span class="challenge-reward">+30 XP</span>
+            </div>
+
+            <h3>The Quick Thinker</h3>
+
+            <p>
+              Answer 5 questions correctly and test how much you've retained.
+            </p>
+
+            <div class="daily-challenge-details">
+              <span>5 questions</span>
+              <span>3 minutes</span>
+              <span class="difficulty easy">Easy</span>
+            </div>
+
+            <button type="button" class="start-challenge-btn">
+              Start Challenge
+            </button>
+          </div>
+
+          <!-- CHALLENGE CATEGORIES -->
+          <section class="challenge-categories">
+            <div class="section-heading">
+              <h3>Explore Challenges</h3>
+              <p>Choose your next learning adventure.</p>
+            </div>
+
+            <div class="challenge-category-grid">
+              <!-- QUICK QUIZ -->
+              <article class="category-card">
+                <div class="category-card-top">
+                  <span class="category-icon">⚡</span>
+                  <span class="category-xp">+20 XP</span>
+                </div>
+
+                <h4>Quick Quiz</h4>
+                <p>Answer short questions and test your knowledge.</p>
+
+                <div class="category-card-footer">
+                  <span>5 questions</span>
+                  <button type="button" class="category-btn">Start</button>
+                </div>
+              </article>
+
+              <!-- BRAIN TEASER -->
+              <article class="category-card">
+                <div class="category-card-top">
+                  <span class="category-icon">🧩</span>
+                  <span class="category-xp">+25 XP</span>
+                </div>
+
+                <h4>Brain Teaser</h4>
+                <p>Challenge your thinking with tricky questions.</p>
+
+                <div class="category-card-footer">
+                  <span>5 questions</span>
+                  <button type="button" class="category-btn">Start</button>
+                </div>
+              </article>
+
+              <!-- TOPIC CHALLENGE -->
+              <article class="category-card">
+                <div class="category-card-top">
+                  <span class="category-icon">🎯</span>
+                  <span class="category-xp">+30 XP</span>
+                </div>
+
+                <h4>Topic Challenge</h4>
+                <p>Practise what you've learned in a specific topic.</p>
+
+                <div class="category-card-footer">
+                  <span>10 questions</span>
+                  <button type="button" class="category-btn">Start</button>
+                </div>
+              </article>
+
+              <!-- MASTERY CHALLENGE -->
+              <article class="category-card">
+                <div class="category-card-top">
+                  <span class="category-icon">🏆</span>
+                  <span class="category-xp">+50 XP</span>
+                </div>
+
+                <h4>Mastery Challenge</h4>
+                <p>Take on a tougher test and prove your mastery.</p>
+
+                <div class="category-card-footer">
+                  <span>15 questions</span>
+                  <button type="button" class="category-btn">Start</button>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="javascript/challenges.js" defer></script>
+  </body>
+</html>
