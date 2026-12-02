@@ -84,34 +84,34 @@
             <button type="button" id="closeLesson">Back to Topic Map</button>
           </div>
 
-          <!-- VIDEO SECTION -->
-          <div class="activity-section">
-            <h3>1. Watch and Learn</h3>
-            <div class="video-container" id="videoContainer">
-              <p>Your lesson video will appear here.</p>
-            </div>
-          </div>
+          
+<!-- VIDEO SECTION -->
+<div class="activity-section">
+    <h3>1. Watch and Learn</h3>
+
+    <div class="video-container" id="videoContainer">
+        <p>Your lesson video will appear here.</p>
+    </div>
+
+    <button type="button" id="markVideoWatched">
+        Mark as Watched
+    </button>
+
+    <div id="videoFeedback" aria-live="polite"></div>
+</div>
+
 
           <!-- CODING SECTION -->
 
-          <div class="activity-section">
+          <div class="activity-section" id="codingActivitySection">
             <h3>2. Coding Practice</h3>
+            <div id="exerciseInstructions"></div>
 
-            <div class="exercise-instructions">
-              <h4>Your Challenge</h4>
-              <p>Create a simple HTML page containing:</p>
-              <ul>
-                <li>A heading that says "Welcome to My Website".</li>
-                <li>A paragraph that says "I am learning web development".</li>
-                <li>A link to https://www.google.com.</li>
-              </ul>
-            </div>
-
-            <label for="codeEditor">Write your HTML code below:</label>
+            <label for="codeEditor">Write your code below:</label>
 
             <textarea
               id="codeEditor"
-              placeholder="Write your HTML code here..."
+              placeholder="Write your code here..."
               rows="12"
               spellcheck="false"
             >
@@ -126,7 +126,15 @@
           <div class="activity-section">
             <h3>3. Test Your Knowledge</h3>
             <div id="quizContainer">
-              <p>Your lesson quiz will appear here.</p>
+              <div id="quizProgress"></div>
+              <div id="quizQuestions"></div>
+
+              <div id="quizNavigation">
+                <button type="button" id="previousQuestion">Previous</button>
+                <button type="button" id="nextQuestion">Next</button>
+              </div>
+
+              <div id="quizReview" hidden></div>
             </div>
           </div>
         </section>
@@ -170,7 +178,7 @@
 
               <div
                 class="lesson-node locked"
-                data-topic-id="headings-paragraphs-and-links"
+                data-topic-id="headings-paragraphs-links"
                 role="button"
                 tabindex="0"
               >
@@ -218,7 +226,7 @@
             </div>
 
             <div class="lesson-path">
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="introduction-to-css" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Introduction to CSS</h4>
@@ -226,7 +234,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="selectors-and-properties" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Selectors and Properties</h4>
@@ -234,7 +242,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="colours-typography-backgrounds" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Colours, Typography and Backgrounds</h4>
@@ -242,7 +250,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="the-css-box-model" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>The CSS Box Model</h4>
@@ -250,7 +258,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="flexbox-grid-responsive-design" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Flexbox, Grid and Responsive Design</h4>
@@ -269,7 +277,7 @@
             </div>
 
             <div class="lesson-path">
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="variables-and-data-types" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Variables and Data Types</h4>
@@ -277,7 +285,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="operators-and-expressions" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Operators and Expressions</h4>
@@ -285,7 +293,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="conditionals-and-loops" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Conditionals and Loops</h4>
@@ -293,7 +301,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="functions" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Functions</h4>
@@ -301,7 +309,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="dom-manipulation-and-events" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>DOM Manipulation and Events</h4>
@@ -320,7 +328,7 @@
             </div>
 
             <div class="lesson-path">
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="connecting-html-css-javascript" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Connecting HTML, CSS and JavaScript</h4>
@@ -328,7 +336,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="building-interactive-components" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Building Interactive Components</h4>
@@ -336,7 +344,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="form-validation" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Form Validation</h4>
@@ -344,7 +352,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="git-and-github-basics" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Git and GitHub Basics</h4>
@@ -352,7 +360,7 @@
                 </div>
               </div>
 
-              <div class="lesson-node locked">
+              <div class="lesson-node locked" data-topic-id="final-responsive-website-project" role="button" tabindex="-1" aria-disabled="true">
                 <div class="lesson-circle">🔒</div>
                 <div class="lesson-info">
                   <h4>Final Responsive Website Project</h4>

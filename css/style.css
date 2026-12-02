@@ -1344,7 +1344,7 @@ button:not(.nav-link) {
 
 .learning-area-header button:hover,
 .activity-section button:hover {
-    background: var(--violet-800);
+    background: var(--violet-500);
     transform: translateY(-2px);
 }
 
