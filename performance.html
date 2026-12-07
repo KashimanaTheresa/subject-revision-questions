@@ -354,6 +354,44 @@
                   </div>
                 </div>
               </div>
+
+              <!-- AI REVISION TUTOR -->
+              <div class="coach-tutor" id="coach-tutor">
+                <div class="coach-tutor-heading">
+                  <h4>Ask the Tutor</h4>
+                  <p>
+                    Ask questions about HTML, CSS, JavaScript, Git, or your
+                    lessons.
+                  </p>
+                </div>
+
+                <div
+                  class="coach-tutor-messages"
+                  id="coach-tutor-messages"
+                  aria-live="polite"
+                  aria-label="Tutor conversation"
+                >
+                  <p class="coach-tutor-welcome">
+                    Hi! I'm your Revision Quest tutor. What concept would you
+                    like me to explain?
+                  </p>
+                </div>
+
+                <form class="coach-tutor-form" id="coach-tutor-form">
+                  <label for="coach-tutor-question"> Your question </label>
+
+                  <textarea
+                    id="coach-tutor-question"
+                    rows="3"
+                    placeholder="For example: Explain the CSS box model..."
+                    required
+                  ></textarea>
+
+                  <button type="submit" id="coach-tutor-send">
+                    Ask the Tutor
+                  </button>
+                </form>
+              </div>
             </section>
 
             <!-- RECENT ACTIVITY -->

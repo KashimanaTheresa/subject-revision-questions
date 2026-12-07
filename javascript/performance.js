@@ -658,4 +658,101 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("Revision Quest Performance page loaded successfully.");
 
   console.log("Revision Quest Performance page loaded successfully.");
+
+
+  // ==========================================
+  // REVISION QUEST AI TUTOR
+  // ==========================================
+
+  const tutorForm = document.getElementById("coach-tutor-form");
+  const tutorQuestion = document.getElementById("coach-tutor-question");
+  const tutorMessages = document.getElementById("coach-tutor-messages");
+  const tutorSendButton = document.getElementById("coach-tutor-send");
+
+  const tutorHistory = [];
+
+  if (tutorForm && tutorQuestion && tutorMessages) {
+    tutorForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const question = tutorQuestion.value.trim();
+
+      if (!question) return;
+
+      const previousHistory = [...tutorHistory];
+
+      // Display the learner's question
+      const userMessage = document.createElement("p");
+      userMessage.className = "coach-tutor-user-message";
+      userMessage.textContent = question;
+      tutorMessages.appendChild(userMessage);
+
+      tutorHistory.push({
+        role: "user",
+        text: question
+      });
+
+      tutorQuestion.value = "";
+
+      if (tutorSendButton) {
+        tutorSendButton.disabled = true;
+        tutorSendButton.textContent = "Thinking...";
+      }
+
+      try {
+        const response = await fetch("/api/coach", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            mode: "tutor",
+            message: question,
+            history: previousHistory,
+            progress: coachInsights.map(topic => ({
+              topic: topic.title,
+              completed: topic.completed,
+              attempts: topic.attempts,
+              latestScore: topic.latestScore,
+              missedQuestions: topic.missedQuestions
+            }))
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.reply) {
+          throw new Error(data.error || "Tutor request failed");
+        }
+
+        // Display the tutor's reply
+        const tutorMessage = document.createElement("p");
+        tutorMessage.className = "coach-tutor-assistant-message";
+        tutorMessage.textContent = data.reply;
+        tutorMessages.appendChild(tutorMessage);
+
+        tutorHistory.push({
+          role: "model",
+          text: data.reply
+        });
+
+      } catch (error) {
+        console.error("Revision Quest Tutor error:", error);
+
+        const errorMessage = document.createElement("p");
+        errorMessage.className = "coach-tutor-error";
+        errorMessage.textContent =
+          "I couldn't connect to the tutor right now. Please try again.";
+
+        tutorMessages.appendChild(errorMessage);
+
+      } finally {
+        if (tutorSendButton) {
+          tutorSendButton.disabled = false;
+          tutorSendButton.textContent = "Ask the Tutor";
+        }
+      }
+    });
+  }
+
 });
