@@ -19,6 +19,7 @@
 
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
+    <script src="javascript/settings.js" defer></script>
   </head>
 
   <body>
@@ -54,6 +55,20 @@
       <!-- MAIN CONTENT -->
 
       <main class="main-content">
+        <section
+          class="course-unavailable-card"
+          id="challenges-course-unavailable"
+          data-course-unavailable
+          hidden
+        >
+          <h2>Course challenges coming soon</h2>
+          <p>
+            <span data-course-name></span> is selected, but its challenges are
+            not available yet. Choose Computer Science in Settings to use the
+            current challenges.
+          </p>
+        </section>
+
         <section class="page-section" id="challenges">
           <!-- PAGE HEADER -->
           <div class="page-header">
@@ -89,10 +104,10 @@
 
           <!-- CHALLENGE CATEGORIES -->
           <section class="challenge-categories">
-            <div class="section-heading">
+            <header class="challenge-section-heading">
               <h3>Explore Challenges</h3>
               <p>Choose your next learning adventure.</p>
-            </div>
+            </header>
 
             <div class="challenge-category-grid">
               <!-- QUICK QUIZ -->

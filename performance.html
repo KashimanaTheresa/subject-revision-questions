@@ -19,6 +19,7 @@
 
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
+    <script src="javascript/settings.js" defer></script>
   </head>
 
   <body>
@@ -54,11 +55,424 @@
       <main>
         <!-- PERFORMANCE VIEW -->
         <section class="page-section" id="performance">
-          <h2>My Performance</h2>
-          <p>See how far you've come in your learning journey.</p>
-          <div id="performance-container"></div>
+          <div class="performance-page-heading">
+            <div>
+              <h2>My Performance</h2>
+              <p>See how far you've come in your learning journey.</p>
+            </div>
+
+            <span class="performance-heading-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 3v18h18" />
+                <path d="m7 14 4-4 4 3 5-7" />
+                <path d="M16 6h4v4" />
+              </svg>
+            </span>
+          </div>
+
+          <section
+            class="course-unavailable-card"
+            id="performance-course-unavailable"
+            data-course-unavailable
+            hidden
+          >
+            <h3>Course performance is not available yet</h3>
+            <p>
+              <span data-course-name></span> is selected, but it does not have
+              lessons yet. Your other course progress remains saved.
+            </p>
+          </section>
+
+          <div id="performance-container">
+            <!-- OVERALL LEARNING PROGRESS -->
+            <section class="performance-overall-progress">
+              <div class="performance-progress-heading">
+                <div>
+                  <h3>Overall Learning Progress</h3>
+                  <p>
+                    Keep going. Every lesson brings you closer to your goal.
+                  </p>
+                </div>
+                <strong id="progress-percentage">0%</strong>
+              </div>
+
+              <div
+                class="performance-progress-track"
+                id="progress-track"
+                role="progressbar"
+                aria-label="Overall topic completion"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div
+                  class="performance-progress-fill"
+                  id="progress-fill"
+                  style="width: 0%"
+                ></div>
+              </div>
+
+              <p class="performance-progress-caption" id="progress-caption">
+                0 of 20 lessons completed
+              </p>
+            </section>
+
+            <!-- FIVE SUMMARY CARDS -->
+            <section class="performance-stats-grid">
+              <article class="performance-stat-card">
+                <span
+                  class="performance-stat-icon violet-icon"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M12 7v14" />
+                    <path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4" />
+                    <path d="M21 18V5a2 2 0 0 0-2-2h-3a4 4 0 0 0-4 4" />
+                  </svg>
+                </span>
+                <span class="performance-stat-label">Lessons completed</span>
+                <strong>
+                  <span id="completed-lessons-number">0</span>
+                  <small id="completed-lessons-total">/ 20</small>
+                </strong>
+              </article>
+
+              <article class="performance-stat-card">
+                <span
+                  class="performance-stat-icon green-icon"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <rect x="4" y="4" width="16" height="18" rx="2" />
+                    <path d="M9 4.5h6" />
+                    <path d="m8 12 2 2 4-4" />
+                    <path d="M8 18h8" />
+                  </svg>
+                </span>
+                <span class="performance-stat-label">Quiz attempts</span>
+                <strong id="quiz-attempts-value">0</strong>
+              </article>
+
+              <article class="performance-stat-card">
+                <span
+                  class="performance-stat-icon blue-icon"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="5" />
+                    <circle cx="12" cy="12" r="1" />
+                  </svg>
+                </span>
+                <span class="performance-stat-label">Average quiz score</span>
+                <strong id="average-quiz-score-value">—</strong>
+              </article>
+
+              <article class="performance-stat-card">
+                <span
+                  class="performance-stat-icon rose-icon"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="M8 21h8" />
+                    <path d="M12 17v4" />
+                    <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+                    <path d="M7 6H4v2a4 4 0 0 0 4 4" />
+                    <path d="M17 6h3v2a4 4 0 0 1-4 4" />
+                  </svg>
+                </span>
+                <span class="performance-stat-label">Challenges completed</span>
+                <strong id="challenges-completed-value">0</strong>
+              </article>
+
+              <article class="performance-stat-card">
+                <span
+                  class="performance-stat-icon gold-icon"
+                  aria-hidden="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path d="m13 2-3 9h7l-6 11 2-9H6l7-11Z" />
+                  </svg>
+                </span>
+                <span class="performance-stat-label">Challenge XP earned</span>
+                <strong id="challenge-xp-value">0</strong>
+              </article>
+            </section>
+
+            <!-- CHALLENGE HISTORY -->
+            <section class="performance-panel">
+              <div class="performance-section-heading">
+                <div>
+                  <h3>Challenge History</h3>
+                  <p>Review your completed challenges and earned XP.</p>
+                </div>
+              </div>
+
+              <div class="performance-table-wrap">
+                <table class="performance-table">
+                  <thead>
+                    <tr>
+                      <th>Challenge</th>
+                      <th>Score</th>
+                      <th>XP earned</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="challenge-history-rows">
+                    <tr id="challenge-history-empty">
+                      <td colspan="4" class="performance-empty-cell">
+                        No challenge history yet. Complete a challenge to see
+                        your results.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- REVISION COACH -->
+            <section class="performance-panel revision-coach-panel">
+              <div class="performance-section-heading">
+                <div>
+                  <h3>Revision Coach</h3>
+                  <p>
+                    Suggestions based on your quiz results and learning
+                    activity.
+                  </p>
+                </div>
+                <span class="coach-badge">Rule-based suggestion</span>
+              </div>
+
+              <p class="performance-empty" id="coach-empty-state">
+                Complete a topic quiz to receive a revision suggestion.
+              </p>
+
+              <div
+                class="coach-recommendation"
+                id="coach-recommendation-content"
+                hidden
+              >
+                <div class="coach-recommendation-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="5" />
+                    <circle cx="12" cy="12" r="1" />
+                  </svg>
+                </div>
+
+                <div class="coach-recommendation-content">
+                  <span class="coach-recommendation-label"
+                    >Recommended topic</span
+                  >
+                  <h4 id="coach-topic-title"></h4>
+                  <p id="coach-reason"></p>
+
+                  <div class="coach-draft-area" id="coach-draft-area">
+                    <label for="coach-draft">
+                      Your suggested revision plan (editable)
+                    </label>
+
+                    <textarea
+                      id="coach-draft"
+                      class="coach-draft"
+                      rows="7"
+                    ></textarea>
+
+                    <button
+                      type="button"
+                      class="coach-accept-btn"
+                      id="accept-coach-recommendation"
+                    >
+                      Accept revision plan
+                    </button>
+                  </div>
+
+                  <div id="coach-accepted-state" hidden>
+                    <p
+                      class="coach-accepted-draft"
+                      id="coach-accepted-draft"
+                    ></p>
+
+                    <span class="coach-accepted-message">
+                      Revision plan accepted
+                    </span>
+
+                    <a class="coach-topic-link" href="topics.html">
+                      Go to Topic Map
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- RECENT ACTIVITY -->
+            <section class="performance-panel">
+              <div class="performance-section-heading">
+                <div>
+                  <h3>Recent Activity</h3>
+                  <p>A look at your latest learning activities.</p>
+                </div>
+              </div>
+
+              <div id="recent-activity-content">
+                <p class="performance-empty" id="recent-activity-empty">
+                  Your recent learning activities will appear here.
+                </p>
+
+                <div
+                  class="performance-activity-list"
+                  id="recent-activity-list"
+                ></div>
+              </div>
+            </section>
+
+            <!-- TOPIC PERFORMANCE -->
+            <section class="performance-panel">
+              <div class="performance-section-heading">
+                <div>
+                  <h3>Topic Performance</h3>
+                  <p>
+                    Track your progress and quiz results across all lessons.
+                  </p>
+                </div>
+              </div>
+
+              <div class="performance-table-wrap">
+                <table class="performance-table">
+                  <thead>
+                    <tr>
+                      <th>Topic</th>
+                      <th>Status</th>
+                      <th>Latest quiz</th>
+                      <th>Attempts</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topic-performance-rows"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- CHALLENGE HISTORY -->
+            <section class="performance-panel">
+              <div class="performance-section-heading">
+                <div>
+                  <h3>Challenge History</h3>
+                  <p>Review your completed challenges and earned XP.</p>
+                </div>
+              </div>
+
+              <div class="performance-table-wrap">
+                <table class="performance-table">
+                  <thead>
+                    <tr>
+                      <th>Challenge</th>
+                      <th>Score</th>
+                      <th>XP earned</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="challenge-history-rows"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+          <!-- TOPIC PERFORMANCE ROW TEMPLATE -->
+          <template id="topic-performance-row-template">
+            <tr>
+              <td data-field="title"></td>
+
+              <td>
+                <span class="performance-status" data-field="status"></span>
+              </td>
+
+              <td data-field="latest-score"></td>
+
+              <td data-field="attempts"></td>
+            </tr>
+          </template>
+
+          <!-- CHALLENGE HISTORY ROW TEMPLATE -->
+          <template id="challenge-history-row-template">
+            <tr>
+              <td data-field="challenge"></td>
+              <td data-field="score"></td>
+              <td data-field="xp"></td>
+              <td data-field="date"></td>
+            </tr>
+          </template>
+
+          <!-- RECENT ACTIVITY ITEM TEMPLATE -->
+          <template id="performance-activity-template">
+            <article class="performance-activity-item">
+              <div class="performance-activity-details">
+                <span
+                  class="performance-activity-type"
+                  data-field="type"
+                ></span>
+
+                <h4 data-field="title"></h4>
+
+                <p data-field="date"></p>
+              </div>
+
+              <strong data-field="result"></strong>
+            </article>
+          </template>
         </section>
       </main>
     </div>
+
+    <script src="javascript/performance.js" defer></script>
   </body>
 </html>

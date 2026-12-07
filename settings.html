@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Manage your Revision Quest profile, appearance, and courses."
+    />
+    <title>Revision Quest | Settings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="javascript/settings.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Revision Quest" />
+          <h1>Revision <span>Quest</span></h1>
+        </div>
+
+        <nav class="sidebar-navigation" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Dashboard</a>
+          <a href="topics.html" class="nav-link">Topic Map</a>
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <a href="rewards.html" class="nav-link">Rewards</a>
+          <a href="performance.html" class="nav-link">Performance</a>
+          <p class="nav-heading">PREFERENCES</p>
+          <a href="settings.html" class="nav-link active" aria-current="page">
+            Settings
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Keep learning. Keep growing.</p>
+          <span>© 2026 Revision Quest</span>
+        </div>
+      </aside>
+
+      <main class="main-content settings-page">
+        <header class="settings-page-heading">
+          <div>
+            <p class="eyebrow">YOUR PREFERENCES</p>
+            <h2>Settings</h2>
+            <p>Personalise your learning experience.</p>
+          </div>
+        </header>
+
+        <section class="settings-card" aria-labelledby="appearance-heading">
+          <div class="settings-card-heading">
+            <div class="settings-card-icon" aria-hidden="true">◐</div>
+            <div>
+              <h3 id="appearance-heading">Appearance</h3>
+              <p>Choose the look that feels right for you.</p>
+            </div>
+          </div>
+
+          <fieldset class="theme-options">
+            <legend>Color theme</legend>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="light" />
+              <span class="theme-preview theme-preview-light" aria-hidden="true">
+                <span></span><span></span>
+              </span>
+              <span>
+                <strong>Light</strong>
+                <small>Bright and clear</small>
+              </span>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="dark" />
+              <span class="theme-preview theme-preview-dark" aria-hidden="true">
+                <span></span><span></span>
+              </span>
+              <span>
+                <strong>Dark</strong>
+                <small>Easy on the eyes</small>
+              </span>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="settings-card" aria-labelledby="profile-heading">
+          <div class="settings-card-heading">
+            <div class="settings-card-icon" aria-hidden="true">☺</div>
+            <div>
+              <h3 id="profile-heading">Learner profile</h3>
+              <p>Your name appears in your dashboard greeting.</p>
+            </div>
+          </div>
+
+          <form id="profile-form" class="settings-form">
+            <label for="learner-name">Username</label>
+            <div class="settings-input-row">
+              <input
+                id="learner-name"
+                name="learner-name"
+                type="text"
+                minlength="2"
+                maxlength="32"
+                autocomplete="name"
+                required
+              />
+              <button class="settings-action-button" type="submit">
+                Save name
+              </button>
+            </div>
+            <p class="settings-feedback" id="profile-feedback" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="settings-card" aria-labelledby="courses-heading">
+          <div class="settings-card-heading">
+            <div class="settings-card-icon" aria-hidden="true">▤</div>
+            <div>
+              <h3 id="courses-heading">My course</h3>
+              <p>Choose the subject you want to focus on.</p>
+            </div>
+          </div>
+
+          <label class="settings-field-label" for="course-select">
+            Current course
+          </label>
+          <select id="course-select" class="settings-select">
+            <option value="computer-science">Computer Science</option>
+            <option value="mathematics">Mathematics</option>
+            <option value="artificial-intelligence">
+              Artificial Intelligence
+            </option>
+            <option value="statistics">Statistics</option>
+          </select>
+          <p class="settings-course-note" id="course-availability-note"></p>
+          <p class="settings-feedback" id="course-feedback" aria-live="polite"></p>
+        </section>
+
+        <section class="settings-card settings-danger-zone" aria-labelledby="progress-heading">
+          <div class="settings-card-heading">
+            <div class="settings-card-icon" aria-hidden="true">!</div>
+            <div>
+              <h3 id="progress-heading">Reset progress</h3>
+              <p>
+                Clear saved lesson progress for
+                <strong data-current-course-label>Computer Science</strong>.
+                This cannot be undone.
+              </p>
+            </div>
+          </div>
+          <button class="settings-reset-button" type="button" id="reset-progress">
+            Reset this course's progress
+          </button>
+          <p class="settings-feedback" id="reset-feedback" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

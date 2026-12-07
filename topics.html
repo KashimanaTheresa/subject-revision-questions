@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="css/style.css" />
 
     <!-- JavaScript -->
+    <script src="javascript/settings.js" defer></script>
     <script src="javascript/app.js" defer></script>
   </head>
 
@@ -56,6 +57,20 @@
       </aside>
 
       <main class="main-content">
+        <section
+          class="course-unavailable-card"
+          id="topic-course-unavailable"
+          data-course-unavailable
+          hidden
+        >
+          <h2>Course content coming soon</h2>
+          <p>
+            <span data-course-name></span> is selected, but its topic map is not
+            available yet. Choose Computer Science in Settings to continue with
+            the current lessons.
+          </p>
+        </section>
+
         <!-- Topic Map Heading -->
         <section class="topic-map-header">
           <div>

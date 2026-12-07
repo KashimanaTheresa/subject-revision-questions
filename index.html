@@ -19,7 +19,7 @@
 
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
-
+    <script src="javascript/settings.js" defer></script>
   </head>
 
   <body>
@@ -117,8 +117,8 @@
             </div>
 
             <div class="user-details">
-              <h3>Kashimana Nor</h3>
-              <span>Computer Science</span>
+              <h3 id="profile-name">Kashimana Nor</h3>
+              <span data-current-course-label>Computer Science</span>
             </div>
           </div>
         </header>
@@ -157,10 +157,29 @@
             <div class="welcome-copy">
               <span class="welcome-eyebrow">YOUR LEARNING JOURNEY</span>
               <h2>Welcome back, <span id="welcome-name">Learner</span></h2>
-              <p>Ready to continue your Computer Science revision?</p>
+              <p>
+                Ready to continue your
+                <span data-current-course-label>Computer Science</span>
+                revision?
+              </p>
             </div>
           </section>
 
+          <section
+            class="course-unavailable-card"
+            id="dashboard-course-unavailable"
+            data-course-unavailable
+            hidden
+          >
+            <h3>Course content coming soon</h3>
+            <p>
+              <span data-course-name></span> is now your selected course. Its
+              lessons are not available yet; your course choice and other
+              courses' progress will be kept separate.
+            </p>
+          </section>
+
+          <div id="dashboard-course-content">
           <!-- DASHBOARD STATISTICS -->
           <section class="statistics-section" aria-label="Learning statistics">
             <article class="stat-card">
@@ -355,6 +374,7 @@
               </article>
             </div>
           </section>
+          </div>
         </section>
 
         <!-- REWARDS VIEW -->
@@ -362,15 +382,6 @@
           <h2>My Rewards</h2>
           <p>Track your achievements and milestones.</p>
           <div id="rewards-container"></div>
-        </section>
-
-        
-
-        <!-- SETTINGS VIEW -->
-        <section class="page-section" id="settings" hidden>
-          <h2>Settings</h2>
-          <p>Manage your learning preferences.</p>
-          <button type="button" id="reset-progress">Reset Progress</button>
         </section>
       </main>
     </div>
