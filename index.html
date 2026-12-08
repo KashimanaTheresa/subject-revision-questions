@@ -20,6 +20,8 @@
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="css/style.css" />
     <script src="javascript/settings.js" defer></script>
+    <script src="javascript/dashboard.js" defer></script>
+    <script src="javascript/rewards.js" defer></script>
   </head>
 
   <body>
@@ -41,6 +43,8 @@
           <a href="rewards.html" class="nav-link"> Rewards </a>
 
           <a href="performance.html" class="nav-link"> Performance </a>
+          
+          <a href="tutor.html" class="nav-link">AI Tutor</a>
 
           <p class="nav-heading">PREFERENCES</p>
 
@@ -63,29 +67,6 @@
           </div>
 
           <div class="user-profile">
-            <button
-              class="notification-icon"
-              type="button"
-              aria-label="Notifications"
-            >
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M18 9A6 6 0 0 0 6 9C6 16 3 16 3 18H21C21 16 18 16 18 9Z"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M10 21H14"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                />
-              </svg>
-              <span class="notification-dot"></span>
-            </button>
-
             <div
               class="user-avatar"
               role="img"
@@ -222,7 +203,7 @@
                 </div>
               </div>
 
-              <h3 id="completed-topics">0/8</h3>
+              <h3 id="completed-topics">0/20</h3>
               <span class="stat-caption">Your learning progress</span>
             </article>
 
@@ -268,10 +249,10 @@
                 <p>Pick up where you left off.</p>
               </div>
 
-              <button class="text-button" type="button" data-view="topics">
+              <a class="text-button" href="topics.html">
                 <span>View all topics</span>
                 <span class="button-arrow" aria-hidden="true">→</span>
-              </button>
+              </a>
             </div>
 
             <article class="learning-card">
@@ -310,13 +291,13 @@
                 <p>Celebrate your learning milestones.</p>
               </div>
 
-              <button class="text-button" type="button" data-view="rewards">
+              <a class="text-button" href="rewards.html">
                 View all →
-              </button>
+              </a>
             </div>
 
             <div class="achievement-list">
-              <article class="achievement-card">
+              <article class="achievement-card" data-reward-id="first-steps">
                 <div class="achievement-icon first-steps-icon">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
@@ -335,7 +316,7 @@
                 </div>
               </article>
 
-              <article class="achievement-card">
+              <article class="achievement-card" data-reward-id="quick-learner">
                 <div class="achievement-icon quick-learner-icon">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
@@ -349,12 +330,12 @@
 
                 <div class="achievement-details">
                   <h3>Quick Learner</h3>
-                  <p>Earn 100 learning points.</p>
+                  <p>Earn 100 challenge XP.</p>
                   <span class="achievement-status">Not unlocked</span>
                 </div>
               </article>
 
-              <article class="achievement-card">
+              <article class="achievement-card" data-reward-id="streak">
                 <div class="achievement-icon consistency-icon">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                     <path
@@ -368,7 +349,7 @@
 
                 <div class="achievement-details">
                   <h3>Streak</h3>
-                  <p>Complete challenges on 3 days.</p>
+                  <p>Complete challenges on 3 different days.</p>
                   <span class="achievement-status">Not unlocked</span>
                 </div>
               </article>
@@ -377,12 +358,6 @@
           </div>
         </section>
 
-        <!-- REWARDS VIEW -->
-        <section class="page-section" id="rewards" hidden>
-          <h2>My Rewards</h2>
-          <p>Track your achievements and milestones.</p>
-          <div id="rewards-container"></div>
-        </section>
       </main>
     </div>
   </body>

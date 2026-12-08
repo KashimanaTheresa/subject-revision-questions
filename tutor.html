@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI Tutor | Revision Quest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/tutor.css" />
+  </head>
+
+  <body class="tutor-page">
+    <div class="tutor-app">
+      <!-- LEFT CHAT SIDEBAR -->
+      <aside class="tutor-sidebar" id="tutor-sidebar">
+        <div class="tutor-sidebar-top">
+          <div class="tutor-brand">
+            <img
+              src="img/logo.jpg"
+              alt="Revision Quest logo"
+              class="tutor-brand-logo"
+            />
+
+            <span>Revision <strong>Quest</strong></span>
+          </div>
+
+          <button
+            type="button"
+            class="tutor-icon-button"
+            id="tutor-toggle-history"
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
+          >
+            ☰
+          </button>
+        </div>
+
+        <div class="tutor-sidebar-actions">
+          <button type="button" id="tutor-new-chat" class="tutor-new-chat">
+            <span>＋</span>
+            New Chat
+          </button>
+
+          <div class="tutor-search-box">
+            <span>⌕</span>
+            <input
+              type="search"
+              id="tutor-search-chats"
+              placeholder="Search chats"
+              aria-label="Search chat history"
+            />
+          </div>
+        </div>
+
+        <div class="tutor-history-section">
+          <p class="tutor-history-label">Your conversations</p>
+
+          <div id="tutor-chat-history" class="tutor-chat-history">
+            <p class="tutor-history-empty">
+              Your conversations will appear here.
+            </p>
+          </div>
+        </div>
+
+        <div class="tutor-sidebar-footer">
+          <a href="index.html">← Back to Revision Quest</a>
+        </div>
+      </aside>
+
+      <!-- MAIN CHAT AREA -->
+      <main class="tutor-main">
+        <header class="tutor-topbar">
+          <div class="tutor-chat-title">
+            <h1>AI Learning Tutor</h1>
+            <p>Your personal learning assistant</p>
+          </div>
+
+          <button
+            type="button"
+            class="tutor-icon-button tutor-mobile-menu"
+            id="tutor-open-sidebar"
+            title="Open chat history"
+            aria-label="Open chat history"
+          >
+            ☰
+          </button>
+        </header>
+
+        <!-- CONVERSATION -->
+        <section class="tutor-conversation">
+          <div
+            id="tutor-chat-messages"
+            class="tutor-chat-messages"
+            aria-live="polite"
+          >
+            <div class="tutor-welcome">
+              <div class="tutor-welcome-icon">✦</div>
+
+              <h2>What are we learning today?</h2>
+
+              <p>
+                Ask a question, explore a concept, or get help understanding one
+                of your lessons.
+              </p>
+            </div>
+          </div>
+
+          <!-- MESSAGE COMPOSER -->
+          <form id="tutor-chat-form" class="tutor-chat-form">
+            <textarea
+              id="tutor-chat-input"
+              rows="1"
+              placeholder="Message your AI Tutor..."
+              aria-label="Message your AI Tutor"
+              required
+            ></textarea>
+
+            <button
+              type="submit"
+              id="tutor-send-button"
+              class="tutor-send-button"
+              aria-label="Send message"
+            >
+              ↑
+            </button>
+          </form>
+
+          <p class="tutor-disclaimer">
+            Revision Quest AI Tutor can make mistakes. Review important
+            information.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script src="javascript/tutor.js"></script>
+  </body>
+</html>

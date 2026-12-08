@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Subject Revision Quest - Track your rewards and achievements."
+    />
+    <title>Subject Revision Quest | Rewards</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="javascript/settings.js" defer></script>
+    <script src="javascript/rewards.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <img src="img/logo.jpg" alt="Revision Quest" />
+          <h1>Revision <span>Quest</span></h1>
+        </div>
+
+        <nav class="sidebar-navigation" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Dashboard</a>
+          <a href="topics.html" class="nav-link">Topic Map</a>
+          <a href="challenges.html" class="nav-link">Challenges</a>
+          <a href="rewards.html" class="nav-link active" aria-current="page">
+            Rewards
+          </a>
+          <a href="performance.html" class="nav-link">Performance</a>
+          <a href="tutor.html" class="nav-link">AI Tutor</a>
+
+          <p class="nav-heading">PREFERENCES</p>
+          <a href="settings.html" class="nav-link">Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Keep learning. Keep growing.</p>
+          <span>© 2026 Revision Quest</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="page-section" id="rewards">
+          <div class="page-header">
+            <h2>My Rewards</h2>
+            <p>Track your achievements and milestones.</p>
+          </div>
+
+          <section
+            class="achievements-section"
+            aria-labelledby="achievements-title"
+          >
+            <div class="achievements-heading">
+              <div>
+                <h2 id="achievements-title">Achievements</h2>
+                <p>Celebrate your learning milestones.</p>
+              </div>
+            </div>
+
+            <div class="achievement-list" id="rewards-list" aria-live="polite">
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

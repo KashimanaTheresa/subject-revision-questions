@@ -21,6 +21,10 @@ const progressStorageKey =
   activeCourseId === "computer-science"
     ? "revisionQuestProgress"
     : `revisionQuestProgress:${activeCourseId}`;
+const progressSummaryStorageKey =
+  activeCourseId === "computer-science"
+    ? "revisionQuestProgressSummary"
+    : `revisionQuestProgressSummary:${activeCourseId}`;
 const lessonProgress =
   JSON.parse(localStorage.getItem(progressStorageKey)) || {};
 
@@ -187,11 +191,17 @@ document.querySelectorAll(".lesson-node").forEach(function (node) {
   });
 });
 
-// Return to the topic map
-closeLessonButton.addEventListener("click", function () {
+function showTopicMap() {
   learningArea.hidden = true;
 
   document.querySelector(".topic-map-section").hidden = false;
+}
+
+window.addEventListener("pageshow", showTopicMap);
+
+// Return to the topic map
+closeLessonButton.addEventListener("click", function () {
+  showTopicMap();
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
@@ -2358,6 +2368,15 @@ function updateTopicMap() {
   if (progressFill) {
     progressFill.style.width = percentage + "%";
   }
+
+  localStorage.setItem(
+    progressSummaryStorageKey,
+    JSON.stringify({
+      completedCount,
+      totalCount: nodes.length,
+      percentage,
+    }),
+  );
 
   saveProgress();
 }
