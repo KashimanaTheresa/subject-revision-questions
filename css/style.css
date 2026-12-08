@@ -3133,3 +3133,76 @@ button:not(.nav-link) {
   background: #315f89;
 }
 
+/* AI Tutor shortcut on Performance page */
+
+.tutor-shortcut {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px;
+  margin: 24px 0;
+  background: #eef4ff;
+  border: 1px solid #d8e5ff;
+  border-radius: 18px;
+}
+
+.tutor-shortcut-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  background: #e3ddff;
+  border-radius: 14px;
+  font-size: 24px;
+}
+
+.tutor-shortcut-content {
+  flex: 1;
+}
+
+.tutor-shortcut-content h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #252b45;
+}
+
+.tutor-shortcut-content p {
+  margin: 0 0 12px;
+  color: #626b80;
+  line-height: 1.7;
+}
+
+.tutor-shortcut-content .tutor-greeting {
+  color: #4f46a5;
+  font-weight: 600;
+}
+
+.tutor-shortcut-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, #6d4aff, #258f91);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.tutor-shortcut-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  .tutor-shortcut {
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .tutor-shortcut-content h3 {
+    font-size: 18px;
+  }
+}
