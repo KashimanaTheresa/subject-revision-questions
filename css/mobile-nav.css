@@ -1,0 +1,182 @@
+
+/* Revision Quest - Shared Mobile Navigation */
+
+.mobile-site-header,
+.mobile-nav-backdrop,
+.mobile-navigation-drawer {
+  display: none;
+}
+
+@media (max-width: 760px) {
+
+  /* Compact mobile header */
+  .mobile-site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 66px;
+    padding: 9px 16px;
+    background: var(--surface, #fff);
+    border-bottom: 1px solid var(--border, #eae8f1);
+    box-shadow: 0 3px 14px rgba(20, 20, 40, .07);
+  }
+
+  .mobile-site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-primary, #25253d);
+    font: 700 17px "Poppins", sans-serif;
+    text-decoration: none;
+  }
+
+  .mobile-site-brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+
+  .mobile-site-brand span span {
+    color: var(--violet-500, #7198c4);
+  }
+
+  .mobile-menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border, #eae8f1);
+    border-radius: 12px;
+    background: var(--surface-subtle, #faf9fc);
+    color: var(--text-primary, #25253d);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /* Standard application layout */
+  .app-container {
+    display: block !important;
+    min-height: 100vh;
+  }
+
+  /* Slide-in navigation drawer */
+  .app-container > .sidebar,
+  .mobile-navigation-drawer {
+    position: fixed !important;
+    inset: 0 auto 0 0;
+    z-index: 1200;
+    display: flex !important;
+    flex-direction: column;
+    width: min(86vw, 310px);
+    height: 100vh !important;
+    height: 100dvh !important;
+    min-height: 100vh;
+    padding: 22px 18px;
+    overflow-y: auto;
+    background: var(--ink-950, #17172b);
+    border-radius: 0 20px 20px 0;
+    box-shadow: 18px 0 45px rgba(15, 18, 35, .22);
+    transform: translateX(-110%);
+    visibility: hidden;
+    transition: transform .28s ease, visibility .28s ease;
+  }
+
+  body.mobile-nav-open .app-container > .sidebar,
+  body.mobile-nav-open .mobile-navigation-drawer {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .app-container > .sidebar .logo,
+  .mobile-navigation-drawer .logo {
+    margin: 0 0 22px;
+    padding: 10px 6px 22px;
+  }
+
+  .app-container > .sidebar .sidebar-navigation,
+  .mobile-navigation-drawer .sidebar-navigation {
+    display: flex !important;
+    flex-direction: column;
+    grid-template-columns: none !important;
+    gap: 7px;
+  }
+
+  .app-container > .sidebar .nav-link,
+  .mobile-navigation-drawer .nav-link {
+    justify-content: flex-start;
+    min-height: 46px;
+    padding: 12px 15px;
+    font-size: 13px;
+    text-align: left;
+  }
+
+  .app-container > .sidebar .nav-link.active,
+  .mobile-navigation-drawer .nav-link.active {
+    box-shadow: inset 3px 0 0 var(--blue-500, #68a0cf);
+  }
+
+  .app-container > .sidebar .nav-heading,
+  .mobile-navigation-drawer .nav-heading {
+    margin: 18px 12px 5px;
+  }
+
+  .app-container > .sidebar .sidebar-footer,
+  .mobile-navigation-drawer .sidebar-footer {
+    margin-top: auto;
+    padding-top: 24px;
+  }
+
+  /* Dark overlay behind the drawer */
+  .mobile-nav-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1150;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(12, 15, 30, .5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .28s ease, visibility .28s ease;
+  }
+
+  body.mobile-nav-open .mobile-nav-backdrop {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Mobile page content */
+  .main-content,
+  .app-container > main {
+    width: 100%;
+    min-width: 0;
+    padding: 24px 18px 40px;
+  }
+
+  body.mobile-nav-open {
+    overflow: hidden;
+  }
+
+  /* AI Tutor: preserve its existing chat-history sidebar */
+  .tutor-page .mobile-navigation-drawer {
+    background: var(--ink-950, #17172b);
+  }
+
+  .tutor-page .mobile-menu-toggle {
+    flex: 0 0 44px;
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-container > .sidebar,
+  .mobile-navigation-drawer,
+  .mobile-nav-backdrop {
+    transition: none !important;
+  }
+}
